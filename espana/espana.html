@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>España — 15 meses contigo ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream:  #fdf6ee;
+      --blush:  #f2c4b8;
+      --rose:   #d4766a;
+      --rose2:  #e8968a;
+      --gold:   #c9a050;
+      --wine:   #8b3a4a;
+      --ink:    #3d1f1f;
+      --muted:  #9a6a5a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: #1a0e2e;
+      background-image:
+        radial-gradient(ellipse at 20% 10%, rgba(139,58,74,.25) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(201,160,80,.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, #1a0e2e 0%, #110820 100%);
+      color: #f0e6d8;
+      overflow-x: hidden;
+    }
+
+    /* ── INTRO SCREEN ── */
+    #intro {
+      position: fixed; inset: 0; z-index: 100;
+      background: #1a0e2e;
+      background-image:
+        radial-gradient(ellipse at 20% 10%, rgba(139,58,74,.25) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(201,160,80,.12) 0%, transparent 50%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 18px;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+    #intro.hidden { opacity: 0; visibility: hidden; }
+
+    .intro-flag { font-size: 64px; animation: flagFloat 2s ease-in-out infinite; }
+    @keyframes flagFloat {
+      0%,100% { transform: translateY(0) rotate(-3deg); }
+      50%      { transform: translateY(-12px) rotate(3deg); }
+    }
+    .intro-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 7vw, 3.5rem);
+      font-style: italic; font-weight: 400;
+      color: #f0d8c0;
+      text-align: center;
+      letter-spacing: .5px;
+      animation: fadeUp .9s .3s both;
+    }
+    .intro-sub {
+      font-size: 11px; font-weight: 300;
+      color: rgba(201,160,80,.7);
+      letter-spacing: 4px; text-transform: uppercase;
+      animation: fadeUp .9s .6s both;
+    }
+    .intro-btn {
+      margin-top: 12px;
+      background: linear-gradient(135deg, var(--rose), var(--wine));
+      border: none; border-radius: 99px;
+      color: #fff; font-size: 13px; font-weight: 400;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 13px 36px; cursor: pointer;
+      box-shadow: 0 8px 32px rgba(212,118,106,.4);
+      transition: transform .2s, box-shadow .2s;
+      animation: fadeUp .9s .9s both;
+    }
+    .intro-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(212,118,106,.55);
+    }
+
+    /* ── STARS ── */
+    .star {
+      position: fixed; border-radius: 50%;
+      background: #fff; pointer-events: none; z-index: 0;
+      animation: twinkle ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: .08; transform: scale(.7); }
+      50%      { opacity: .55; transform: scale(1.2); }
+    }
+
+    /* ── STORY ── */
+    #story {
+      position: relative; z-index: 1;
+      max-width: 820px; margin: 0 auto;
+      padding: 80px 24px 100px;
+    }
+
+    /* ── CHAPTER ── */
+    .chapter {
+      margin-bottom: 110px;
+      opacity: 0; transform: translateY(50px);
+      transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1);
+    }
+    .chapter.visible { opacity: 1; transform: translateY(0); }
+
+    .chapter-label {
+      font-size: 9px; font-weight: 300;
+      color: rgba(201,160,80,.55);
+      letter-spacing: 4px; text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .chapter-label::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, rgba(201,160,80,.3), transparent);
+    }
+
+    .chapter-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-style: italic; font-weight: 400;
+      color: #f0d8c0;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .chapter-text {
+      font-size: 15px; font-weight: 300;
+      color: rgba(240,214,192,.72);
+      line-height: 1.85;
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+
+    /* ── FOTO GRID ── */
+    .foto-single {
+      width: 100%; border-radius: 18px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,.55);
+      position: relative;
+    }
+    .foto-single img {
+      width: 100%; display: block;
+      transition: transform .6s cubic-bezier(.22,1,.36,1);
+    }
+    .foto-single:hover img { transform: scale(1.03); }
+
+    .foto-duo {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .foto-duo .foto-single { margin: 0; }
+
+    .foto-trio {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 14px;
+    }
+    .foto-trio .foto-single:first-child {
+      grid-column: 1 / -1;
+    }
+
+    /* caption */
+    .foto-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 28px 20px 16px;
+      background: linear-gradient(transparent, rgba(0,0,0,.55));
+      font-size: 11px; font-weight: 300;
+      color: rgba(255,255,255,.75);
+      letter-spacing: 1px;
+      border-radius: 0 0 18px 18px;
+    }
+
+    /* ── SPECIAL: birthday card ── */
+    .birthday-card {
+      border: 1px solid rgba(212,118,106,.3);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255,255,255,.04), rgba(212,118,106,.06));
+      padding: 32px 28px;
+      display: flex; align-items: center; gap: 28px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(8px);
+    }
+    .birthday-icon { font-size: 52px; flex-shrink: 0; animation: bounce 1.4s ease-in-out infinite; }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+    .birthday-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-style: italic;
+      color: #f0d8c0; margin-bottom: 6px;
+    }
+    .birthday-info p {
+      font-size: 13px; font-weight: 300;
+      color: rgba(240,214,192,.65); line-height: 1.7;
+    }
+
+    /* ── SPECIAL: months badge ── */
+    .months-badge {
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 6px;
+      border: 1px solid rgba(201,160,80,.35);
+      border-radius: 20px;
+      padding: 32px;
+      background: linear-gradient(145deg, rgba(201,160,80,.06), rgba(212,118,106,.06));
+      text-align: center;
+      margin-top: 20px;
+    }
+    .months-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 15vw, 7rem);
+      font-style: italic;
+      background: linear-gradient(135deg, var(--gold), var(--rose2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .months-label {
+      font-size: 11px; font-weight: 300;
+      color: rgba(201,160,80,.65);
+      letter-spacing: 4px; text-transform: uppercase;
+    }
+    .months-date {
+      margin-top: 10px;
+      font-size: 13px; color: rgba(240,214,192,.5);
+      font-weight: 300; letter-spacing: 1px;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex; align-items: center; gap: 14px;
+      margin: 0 0 28px;
+      color: rgba(201,160,80,.3); font-size: 12px;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,160,80,.2));
+    }
+    .divider::after { transform: scaleX(-1); }
+
+    /* ── FINAL MESSAGE ── */
+    .final-msg {
+      text-align: center; padding: 60px 20px;
+    }
+    .final-msg .heart {
+      font-size: 56px; display: block; margin-bottom: 24px;
+      animation: heartbeat 2s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%,80%,100% { transform: scale(1); }
+      15%          { transform: scale(1.4); }
+      30%          { transform: scale(1.1); }
+      45%          { transform: scale(1.25); }
+    }
+    .final-msg h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      font-style: italic; font-weight: 400;
+      color: #f0d8c0; margin-bottom: 16px;
+    }
+    .final-msg p {
+      font-size: 15px; font-weight: 300;
+      color: rgba(240,214,192,.65);
+      line-height: 1.9; max-width: 500px; margin: 0 auto;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 540px) {
+      .foto-duo, .foto-trio { grid-template-columns: 1fr; }
+      .foto-trio .foto-single:first-child { grid-column: 1; }
+      .birthday-card { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio -->
+  <audio id="bgMusic" loop>
+    <source src="bonito.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Intro -->
+  <div id="intro">
+    <div class="intro-flag">🇪🇸</div>
+    <h1 class="intro-title">Noviembre en España</h1>
+    <p class="intro-sub">una historia para ti, mi vida</p>
+    <button class="intro-btn" onclick="startStory()">Ábrelo ❤️</button>
+  </div>
+
+  <!-- Story -->
+  <div id="story">
+
+    <!-- Cap 1: El viaje -->
+    <div class="chapter" id="c1">
+      <div class="chapter-label">✦ 07 de noviembre, 2026</div>
+      <h2 class="chapter-title">Crucé el océano para verte</h2>
+      <p class="chapter-text">
+        Desde que compré ese vuelo, conté los días. Cada mañana sabiendo que me esperabas al otro lado del mundo.
+        El 7 de noviembre aterricé en España — y en cuanto te vi, todo valió la pena.
+      </p>
+      <div class="divider">✦</div>
+      <div class="foto-duo">
+      <div class="foto-single" style="margin-bottom:14px;">
+          <img src="juntos1.jpeg" alt="Juntos en Segovia">
+          <div class="foto-caption">Segovia — eres hermosa, gordita, con esa sonrisa que me derrite ❤️</div>
+        </div>
+        <div class="foto-single">
+          <img src="juntos2.jpeg" alt="Juntos en Segovia">
+          <div class="foto-caption">Mi favorita — tu carita, tu pelo, todo en ti es perfecto</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cap 2: Segovia -->
+    <div class="chapter" id="c2">
+      <div class="chapter-label">✦ Segovia</div>
+      <h2 class="chapter-title">La ciudad más bonita del mundo</h2>
+      <p class="chapter-text">
+        Caminamos por Segovia sin apuro, de la mano, con 2000 años de historia alrededor.
+        El acueducto romano, la catedral gótica, las calles empedradas... pero lo más bonito eras tú.
+      </p>
+      <div class="divider">✦</div>
+      <div class="foto-trio">
+        <div class="foto-single">
+          <img src="acueducto_dia.jpeg" alt="Acueducto de Segovia">
+          <div class="foto-caption">El Acueducto Romano — 2000 años en pie</div>
+        </div>
+        <div class="foto-single">
+          <img src="acueducto_yo.jpeg" alt="Yo en el acueducto">
+          <div class="foto-caption">Intentando parecer histórico 😄</div>
+        </div>
+        <div class="foto-single">
+          <img src="catedral.jpeg" alt="Catedral de Segovia">
+          <div class="foto-caption">La Catedral de Segovia</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cap 3: Cumpleaños -->
+    <div class="chapter" id="c3">
+      <div class="chapter-label">✦ 09 de noviembre, 2026</div>
+      <h2 class="chapter-title">Uno de los mejores cumpleaños de mi vida</h2>
+      <p class="chapter-text">
+        Me regalaste el viaje a Segovia, unas lindas botitas, un tiramisú que elegimos juntos — y todo el amor del mundo.
+        No fue por los regalos, aunque fueron perfectos. Fue por estar contigo.
+        Solo eso bastó para que ese día sea uno de los más felices que recuerdo.
+      </p>
+      <div class="divider">✦</div>
+      <div class="birthday-card">
+        <div class="birthday-icon">🎂</div>
+        <div class="birthday-info">
+          <h3>Una tortita de tiramisú</h3>
+          <p>Un pastel de tiramisú, elegido juntos. No necesitaba más — tenía todo lo que quería justo al lado. Ese momento fue uno de los más felices de mi vida.</p>
+        </div>
+      </div>
+      <div class="foto-single">
+        <img src="pastel.jpeg" alt="Pastel de cumpleaños">
+        <div class="foto-caption">9 de noviembre — 33 años, el tiramisú más rico del mundo 🎂</div>
+      </div>
+      <div class="birthday-card" style="margin-top:20px;">
+        <div class="birthday-icon">❤️</div>
+        <div class="birthday-info">
+          <h3>El amor de mi vida</h3>
+          <p>No sé cuántos cumpleaños más vendrán, pero sé que quiero pasarlos contigo. Eres mi presente, mi calma, mi hogar — y quiero que seas mi familia. Te amo, gordita.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cap 4: Atardecer -->
+    <div class="chapter" id="c4">
+      <div class="chapter-label">✦ Al caer la tarde</div>
+      <h2 class="chapter-title">Segovia al atardecer</h2>
+      <p class="chapter-text">
+        Hubo un momento, al final del día, donde el sol se fue tiñendo el cielo de naranja sobre el acueducto.
+        Me quedé quieto mirando. Pensé: "quiero recordar esto para siempre."
+        Y estabas tú, a mi lado.
+      </p>
+      <div class="divider">✦</div>
+      <div class="foto-duo">
+        <div class="foto-single">
+          <img src="acueducto_atardecer.jpeg" alt="Acueducto al atardecer">
+          <div class="foto-caption">El acueducto al atardecer</div>
+        </div>
+        <div class="foto-single">
+          <img src="terraza.jpeg" alt="Terraza en Segovia">
+          <div class="foto-caption">Tomando algo en la plaza</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cap 5: 15 meses -->
+    <div class="chapter" id="c5">
+      <div class="chapter-label">✦ 21 de noviembre, 2026</div>
+      <h2 class="chapter-title">15 meses contigo</h2>
+      <p class="chapter-text">
+        Del 21 de agosto de 2025 a hoy. Cada mes ha sido mejor que el anterior.
+        Este mes en especial — porque lo viví en España, contigo, celebrando que existes y que eres mía.
+      </p>
+      <div class="divider">✦</div>
+      <div class="months-badge">
+        <div class="months-number">15</div>
+        <div class="months-label">meses juntos</div>
+        <div class="months-date">21 agosto 2025 · 21 noviembre 2026</div>
+      </div>
+    </div>
+
+    <!-- Final -->
+    <div class="chapter" id="c6">
+      <div class="final-msg">
+        <span class="heart">❤️</span>
+        <h2>Gracias, gordita</h2>
+        <p>
+          Por cada momento compartido, por ese pastel, por cada abrazo en el frío de noviembre.
+          Por hacer que España sea ahora el lugar más especial de mi memoria.
+          Te amo más de lo que sé decir.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Stars
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2.5 + 1;
+      s.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${Math.random()*100}vw; top:${Math.random()*100}vh;
+        animation-duration:${Math.random()*3+2}s;
+        animation-delay:${Math.random()*4}s;
+      `;
+      document.body.appendChild(s);
+    }
+
+    // Intro → story
+    function startStory() {
+      const music = document.getElementById('bgMusic');
+      music.volume = 0.5;
+      music.play().catch(() => {});
+      document.getElementById('intro').classList.add('hidden');
+      document.getElementById('story').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Scroll reveal
+    const chapters = document.querySelectorAll('.chapter');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    chapters.forEach(c => observer.observe(c));
+
+    // postMessage play/pause (para cuando se abre desde el index)
+    window.addEventListener('message', e => {
+      const music = document.getElementById('bgMusic');
+      if (e.data === 'play') {
+        music.volume = 0.5;
+        music.play().catch(() => {});
+        startStory();
+      }
+      if (e.data === 'pause') {
+        music.pause();
+        music.currentTime = 0;
+      }
+    });
+  </script>
+</body>
+</html>
