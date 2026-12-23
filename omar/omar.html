@@ -105,58 +105,62 @@
       animation: fadeUp 1s ease .15s both;
     }
 
-    /* foto con marco */
-    .photo-frame {
-      position: relative; width: 230px; margin: 0 auto 30px;
-      animation: fadeUp 1s ease .25s both;
-    }
-    .photo-frame img {
-      width: 100%; border-radius: 14px; display: block;
-      border: 2px solid rgba(224,194,110,.5);
-      animation: haloPulse 4.5s ease-in-out infinite;
-    }
-    .photo-frame::after {
-      content: '🕊️';
-      position: absolute; top: -18px; right: -10px;
-      font-size: 26px;
-      filter: drop-shadow(0 2px 6px rgba(0,0,0,.4));
-    }
-
-    /* galería */
+    /* ── Galería de recuerdos — polaroids flotantes ── */
     .gallery {
-      display: flex; flex-wrap: wrap; gap: 16px;
-      justify-content: center; margin: 0 auto 32px;
-      animation: fadeUp 1s ease .25s both;
+      display: flex; flex-wrap: wrap; gap: 34px 28px;
+      justify-content: center; align-items: flex-start;
+      margin: 10px auto 40px; max-width: 720px;
+      perspective: 1200px;
     }
-    .gallery-item {
+    .polaroid {
       position: relative;
-      width: 240px;
-      border-radius: 14px; overflow: hidden;
-      border: 2px solid rgba(224,194,110,.5);
-      box-shadow: 0 14px 40px rgba(0,0,0,.5);
+      width: 230px;
+      background: linear-gradient(160deg, #fffdf6, #f3ecd8);
+      padding: 14px 14px 0;
+      border-radius: 4px;
       cursor: pointer;
-      transition: transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s ease;
+      box-shadow: 0 16px 40px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.4);
+      transition: transform .5s cubic-bezier(.2,1,.3,1), box-shadow .5s ease, z-index 0s;
+      animation: floatCard 6s ease-in-out infinite;
     }
-    .gallery-item img {
-      width: 100%; height: 190px; object-fit: cover; display: block;
-      transition: transform .5s ease;
+    .polaroid:nth-child(1) { transform: rotate(-5deg); animation-delay: 0s; }
+    .polaroid:nth-child(2) { transform: rotate(3deg);  animation-delay: 1.2s; margin-top: 18px; }
+    .polaroid:nth-child(3) { transform: rotate(-2deg); animation-delay: 2.4s; }
+    @keyframes floatCard {
+      0%,100% { translate: 0 0; }
+      50%     { translate: 0 -9px; }
     }
-    .gallery-item:hover { transform: translateY(-6px); box-shadow: 0 22px 60px rgba(0,0,0,.6); }
-    .gallery-item:hover img { transform: scale(1.06); }
-    .gallery-item:first-child::after {
-      content: '🕊️';
-      position: absolute; top: -14px; right: -8px;
-      font-size: 24px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4));
+    /* cinta washi dorada arriba */
+    .polaroid::before {
+      content: '';
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+      width: 86px; height: 26px;
+      background: repeating-linear-gradient(45deg,
+        rgba(224,194,110,.85) 0 7px, rgba(243,223,162,.85) 7px 14px);
+      box-shadow: 0 2px 6px rgba(0,0,0,.3);
+      border-radius: 1px;
     }
-    .gallery-caption {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      padding: 18px 10px 8px;
-      background: linear-gradient(to top, rgba(5,10,20,.85), transparent);
-      color: var(--gold2);
+    .polaroid img {
+      width: 100%; height: 200px; object-fit: contain;
+      background: #0d1b2a;
+      display: block;
+      border-radius: 2px;
+      filter: saturate(1.05) contrast(1.02);
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.08) translateY(-6px);
+      z-index: 20;
+      box-shadow: 0 30px 70px rgba(0,0,0,.7), 0 0 0 1px rgba(224,194,110,.5),
+                  0 0 36px rgba(224,194,110,.4);
+      animation-play-state: paused;
+    }
+    .polaroid-caption {
+      padding: 14px 6px 16px;
       font-family: 'Playfair Display', serif;
-      font-style: italic; font-size: 13px;
-      text-align: center;
+      font-style: italic; font-size: 13.5px; line-height: 1.4;
+      color: #5a4a2a; text-align: center;
     }
+    .polaroid-caption .heart { color: var(--rose, #c76b6b); }
 
     /* lightbox */
     .lightbox {
@@ -164,17 +168,63 @@
       background: rgba(5,10,20,.92);
       justify-content: center; align-items: center; padding: 24px;
       backdrop-filter: blur(6px);
+      overflow: hidden;
     }
     .lightbox.active { display: flex; }
+    .lightbox-stage {
+      position: relative;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 18px;
+    }
     .lightbox img {
-      max-width: 92vw; max-height: 88vh; border-radius: 10px;
-      border: 2px solid rgba(224,194,110,.5);
-      box-shadow: 0 24px 80px rgba(0,0,0,.8);
+      max-width: 90vw; max-height: 74vh; border-radius: 10px;
+      border: 3px solid rgba(224,194,110,.6);
+      box-shadow: 0 24px 80px rgba(0,0,0,.8), 0 0 40px rgba(224,194,110,.25);
+      animation: photoReveal .9s cubic-bezier(.2,1,.3,1) both;
+    }
+    @keyframes photoReveal {
+      0%   { opacity: 0; transform: scale(.75) rotateX(12deg); filter: blur(8px); }
+      100% { opacity: 1; transform: scale(1) rotateX(0); filter: blur(0); }
+    }
+    .lightbox-message {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: clamp(16px, 3.5vw, 22px);
+      color: var(--gold2); text-align: center; max-width: 520px;
+      opacity: 0;
+      animation: msgIn 1.1s ease .6s both, glow 4s ease-in-out 1.6s infinite;
+    }
+    @keyframes msgIn {
+      0%   { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    /* corazones que suben al abrir */
+    .love-heart {
+      position: fixed; bottom: -10px; z-index: 105; pointer-events: none;
+      font-size: 22px;
+      animation: loveRise linear both;
+    }
+    @keyframes loveRise {
+      0%   { transform: translateY(0) scale(.6) rotate(0deg); opacity: 0; }
+      12%  { opacity: 1; }
+      80%  { opacity: .9; }
+      100% { transform: translateY(-104vh) scale(1.25) rotate(25deg); opacity: 0; }
+    }
+    .lightbox img {
+      max-width: 90vw; max-height: 74vh; border-radius: 10px;
+      border: 3px solid rgba(224,194,110,.6);
+      box-shadow: 0 24px 80px rgba(0,0,0,.8), 0 0 40px rgba(224,194,110,.25);
+      animation: photoReveal .9s cubic-bezier(.2,1,.3,1) both;
+    }
+    .lightbox video {
+      max-width: 90vw; max-height: 78vh; border-radius: 10px;
+      border: 3px solid rgba(224,194,110,.6);
+      box-shadow: 0 24px 80px rgba(0,0,0,.8), 0 0 40px rgba(224,194,110,.25);
+      animation: photoReveal .9s cubic-bezier(.2,1,.3,1) both;
     }
     .lightbox-close {
       position: fixed; top: 20px; right: 26px;
       background: none; border: none; color: var(--gold2);
-      font-size: 32px; cursor: pointer; z-index: 101;
+      font-size: 32px; cursor: pointer; z-index: 110;
     }
 
     .message {
@@ -262,13 +312,17 @@
     <p class="subtitle">siempre a su lado ❤️</p>
 
     <div class="gallery">
-      <div class="gallery-item" onclick="openLightbox('omar.jpeg')">
-        <img src="omar.jpeg" alt="Señor Omar con su despelucadinha">
-        <div class="gallery-caption">Con su despelucadinha 🤍</div>
+      <div class="polaroid" onclick="openVideo('omar_familia_video.mp4', 'Sin duda, su familia fue su lugar más feliz.')">
+        <img src="omar_familia.jpeg" alt="La familia unida en casa">
+        <div class="polaroid-caption">Un rinconcito de su historia <span class="heart">🏡</span></div>
       </div>
-      <div class="gallery-item" onclick="openLightbox('omar_perrito.jpg')">
-        <img src="omar_perrito.jpg" alt="Señor Omar con su perrito">
-        <div class="gallery-caption">Amante de los animales 🐾</div>
+      <div class="polaroid" onclick="openVideo('omar_vals_video.mp4', 'Seguramente este baile fue uno de sus recuerdos más bonitos.')">
+        <img src="omar_quince_baile.jpeg" alt="El vals de los quince años">
+        <div class="polaroid-caption">El vals de padre e hija <span class="heart">💃</span></div>
+      </div>
+      <div class="polaroid" onclick="openVideo('omar_risa_video.mp4', 'Con certeza, ese día fue muy feliz.')">
+        <img src="omar_quince_risa.jpeg" alt="Riendo juntos en la fiesta">
+        <div class="polaroid-caption">Una risa compartida <span class="heart">🤍</span></div>
       </div>
     </div>
 
@@ -283,15 +337,16 @@
       y, algún día, recibir su aprobación como yerno. Estoy seguro de que habría
       sido muy bonito conocerlo.</p>
 
-      <p>A ti, gordita, quiero que nunca olvides algo: tu papá
-      las ama profundamente a las tres: a tu mamá, a tu hermana y a ti. Ese amor no
-      desaparece. Sigue viviendo en cada recuerdo, en cada enseñanza, en cada sonrisa
-      y en todas esas pequeñas cosas que les recuerdan a él.</p>
+      <p>A ti, gordita, quiero decirte algo que creo de todo corazón: estoy seguro
+      de que tu papá las amaba profundamente a las tres, a tu mamá, a tu hermana y a ti.
+      Y me gusta pensar que ese amor no desaparece, que sigue viviendo en cada recuerdo,
+      en cada enseñanza, en cada sonrisa y en todas esas pequeñas cosas que les recuerdan
+      a él.</p>
 
-      <p>Y aunque hoy no pueda abrazarte físicamente, él sigue a tu lado cada día,
-      cuidándote y sintiéndose profundamente orgulloso de la mujer en la que te
-      convertiste: de tu bondad, de tu fortaleza y de ese corazón tan noble que, sin
-      duda, heredaste de él. Ser su hija es su mejor regalo para el mundo.</p>
+      <p>Aunque yo no pueda saber lo que él siente ahora, quiero imaginar que de alguna
+      manera sigue a tu lado cada día, y que estaría profundamente orgulloso de la mujer
+      en la que te convertiste: de tu bondad, de tu fortaleza y de ese corazón tan noble
+      que, sin duda, heredaste de él.</p>
 
       <p>Y lo que yo te deseo de todo corazón, gordita, es que aunque la distancia
       te separe de tu mamá y de tu hermana, el amor que su papá les dejó las mantenga
@@ -326,7 +381,11 @@
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="">
+      <video id="lightboxVideo" playsinline style="display:none;"></video>
+      <div class="lightbox-message" id="lightboxMessage"></div>
+    </div>
   </div>
 
   <script>
@@ -393,16 +452,73 @@
       omarVideo.addEventListener('ended', () => { if (musicWanted) bgMusic.play().catch(()=>{}); });
     }
 
-    // Lightbox de la galería
+    // Lightbox de la galería — con animación de "un papá que ama a su familia"
+    const loveMessages = {
+      'omar_familia.jpeg':      'Un papá es el primer hogar, el abrazo que nunca se olvida.',
+      'omar_quince_baile.jpeg': 'Hay bailes que el tiempo no borra: el de un padre con su hija.',
+      'omar_quince_risa.jpeg':  'Su mayor tesoro siempre fue la felicidad de su familia.'
+    };
+
+    function spawnLoveHearts() {
+      const emojis = ['❤️','🤍','💛','🕊️','✨','💫'];
+      for (let i = 0; i < 18; i++) {
+        const h = document.createElement('div');
+        h.className = 'love-heart';
+        h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        h.style.left = (Math.random() * 100) + 'vw';
+        const dur = Math.random() * 2.5 + 3;
+        h.style.animationDuration = dur + 's';
+        h.style.animationDelay = (Math.random() * 1.2) + 's';
+        h.style.fontSize = (Math.random() * 16 + 16) + 'px';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), (dur + 1.3) * 1000);
+      }
+    }
+
     function openLightbox(src) {
       const lb = document.getElementById('lightbox');
-      document.getElementById('lightboxImg').src = src;
+      const img = document.getElementById('lightboxImg');
+      const msg = document.getElementById('lightboxMessage');
+      // reiniciar animaciones
+      img.src = src;
+      img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
+      if (msg) { msg.textContent = ''; }
       lb.classList.add('active');
+      spawnLoveHearts();
+    }
+    // Abre el video animado de la foto en el lightbox (con corazones flotando)
+    function openVideo(videoSrc, message) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightboxImg');
+      const vid = document.getElementById('lightboxVideo');
+      const msg = document.getElementById('lightboxMessage');
+      // ocultar imagen, mostrar video
+      img.style.display = 'none';
+      img.src = '';
+      vid.style.display = 'block';
+      vid.src = videoSrc;
+      vid.style.animation = 'none'; void vid.offsetWidth; vid.style.animation = '';
+      // no se muestra texto dentro del lightbox
+      if (msg) { msg.textContent = ''; }
+      lb.classList.add('active');
+      spawnLoveHearts();
+      // pausar música de fondo (el video trae su propia música)
+      try { bgMusic.pause(); } catch (e) {}
+      vid.currentTime = 0;
+      vid.play().catch(() => {});
     }
     function closeLightbox() {
       const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightboxImg');
+      const vid = document.getElementById('lightboxVideo');
       lb.classList.remove('active');
-      document.getElementById('lightboxImg').src = '';
+      img.src = '';
+      // detener y resetear el video
+      try { vid.pause(); vid.removeAttribute('src'); vid.load(); } catch (e) {}
+      vid.style.display = 'none';
+      img.style.display = '';
+      // reanudar música de fondo si estaba activa
+      if (typeof musicWanted !== 'undefined' && musicWanted) { bgMusic.play().catch(() => {}); }
     }
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
   </script>
