@@ -166,17 +166,6 @@
     </div>
   </div>
 
-  <!-- Modal -->
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal">
-      <div class="modal-header">
-        <span id="modalTitle"></span>
-        <button class="modal-close" onclick="closeModal()">✕</button>
-      </div>
-      <iframe id="modalFrame" src=""></iframe>
-    </div>
-  </div>
-
   <script>
     const repos = [
       { name:"mirame", title:"Mírame", emoji:"🤍",
@@ -258,28 +247,9 @@
       envelope.classList.remove('open');
       overlay.classList.add('active');
       setTimeout(()=>{envelope.classList.add('open');const wrap=document.querySelector('.envelope-wrap');for(let i=0;i<7;i++)setTimeout(()=>spawnHeart(wrap),i*140+500);},500);
-      setTimeout(()=>{overlay.style.animation='envOut .35s ease both';setTimeout(()=>{overlay.classList.remove('active');overlay.style.animation='';openModal(title,url);},350);},1500);
+      // tras la animación del sobre, navegar a la página real
+      setTimeout(()=>{overlay.style.animation='envOut .35s ease both';setTimeout(()=>{window.location.href=url;},350);},1500);
     }
-
-    function openModal(title, url){
-      document.getElementById('modalTitle').textContent=title;
-      const frame=document.getElementById('modalFrame');
-      const overlay=document.getElementById('modalOverlay');
-      const modal=overlay.querySelector('.modal');
-      overlay.classList.add('fullscreen');modal.classList.add('fullscreen');
-      frame.src=url;overlay.classList.add('active');
-      frame.onload=()=>{try{frame.contentWindow.postMessage('play','*');}catch(e){}};
-    }
-    function closeModal(){
-      const frame=document.getElementById('modalFrame');
-      const overlay=document.getElementById('modalOverlay');
-      try{frame.contentWindow.postMessage('pause','*');}catch(e){}
-      overlay.classList.remove('active');overlay.classList.remove('fullscreen');
-      overlay.querySelector('.modal').classList.remove('fullscreen');
-      frame.src='';
-    }
-    document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
   </script>
 </body>
 </html>
