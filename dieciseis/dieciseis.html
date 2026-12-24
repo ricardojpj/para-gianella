@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16 meses contigo 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --bg:#120a14; --bg2:#1d0f22;
+      --rose:#ff6b9d; --rose2:#ff9ec7; --gold:#f5c76e;
+      --cream:#fff0f6; --soft:#e9c9d8; --wine:#7a2a47;
+    }
+    html{scroll-behavior:smooth;}
+    body{
+      font-family:'Poppins',sans-serif; color:var(--cream);
+      min-height:100vh; overflow-x:hidden; position:relative;
+      background:
+        radial-gradient(ellipse at 20% 0%, #3a1430 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 90%, #2a1030 0%, transparent 50%),
+        linear-gradient(160deg,#120a14 0%,#1d0f22 55%,#120a14 100%);
+      display:flex; flex-direction:column; align-items:center;
+      padding:50px 20px 110px;
+    }
+    .bgheart{position:fixed;bottom:-30px;pointer-events:none;z-index:0;opacity:.5;animation:floatUp linear infinite;}
+    @keyframes floatUp{0%{transform:translateY(0) scale(.6) rotate(0);opacity:0;}10%{opacity:.6;}100%{transform:translateY(-110vh) scale(1.1) rotate(30deg);opacity:0;}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes shimmer{0%{background-position:-300% center;}100%{background-position:300% center;}}
+    @keyframes beat{0%,100%{transform:scale(1);}15%{transform:scale(1.35);}30%{transform:scale(1.1);}45%{transform:scale(1.25);}}
+    @keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,157,.35),0 18px 50px rgba(0,0,0,.5);}50%{box-shadow:0 0 0 14px rgba(255,107,157,0),0 18px 50px rgba(0,0,0,.5);}}
+    @keyframes pop{0%{transform:scale(0) rotate(-12deg);opacity:0;}60%{transform:scale(1.12) rotate(3deg);}100%{transform:scale(1) rotate(0);opacity:1;}}
+    @keyframes burst{0%{transform:translate(-50%,-50%) scale(.3);opacity:1;}100%{transform:translate(var(--tx),var(--ty)) scale(1);opacity:0;}}
+
+    .wrap{position:relative;z-index:2;max-width:680px;width:100%;text-align:center;}
+    .top{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;animation:fadeUp .8s both;}
+    .top::before,.top::after{content:'';width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--rose));}
+    .top::after{transform:scaleX(-1);}
+    .top span{color:var(--rose2);font-size:14px;letter-spacing:3px;}
+    .heart-big{font-size:58px;display:block;margin:6px 0 14px;animation:beat 2.2s ease-in-out infinite;filter:drop-shadow(0 6px 20px rgba(255,107,157,.5));}
+    h1{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:clamp(2.4rem,8vw,4rem);line-height:1.1;background:linear-gradient(110deg,var(--rose) 0%,var(--gold) 35%,var(--rose2) 60%,var(--gold) 100%);background-size:300% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 6s linear infinite,fadeUp 1s both;}
+    .sub{margin-top:10px;font-size:14px;letter-spacing:4px;text-transform:uppercase;color:var(--soft);animation:fadeUp 1s .1s both;}
+
+    .counter{display:flex;justify-content:center;gap:14px;margin:30px 0 8px;animation:fadeUp 1s .2s both;flex-wrap:wrap;}
+    .pill{background:linear-gradient(145deg,rgba(255,107,157,.18),rgba(245,199,110,.1));border:1px solid rgba(255,158,199,.3);border-radius:18px;padding:16px 22px;min-width:92px;backdrop-filter:blur(6px);}
+    .pill .num{font-family:'Playfair Display',serif;font-size:34px;color:var(--gold);line-height:1;}
+    .pill .lbl{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--soft);margin-top:6px;}
+
+    .carousel{position:relative;width:100%;max-width:400px;margin:36px auto 10px;animation:fadeUp 1s .3s both;}
+    .frame{position:relative;width:100%;aspect-ratio:3/4;border-radius:24px;overflow:hidden;border:2px solid rgba(255,158,199,.4);animation:glowPulse 4s ease-in-out infinite;}
+    .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1s ease,transform 6s ease;}
+    .frame img.active{opacity:1;transform:scale(1);}
+    .dots{display:flex;justify-content:center;gap:8px;margin-top:16px;}
+    .dot{width:9px;height:9px;border-radius:50%;background:rgba(255,158,199,.3);cursor:pointer;transition:background .3s,transform .3s;}
+    .dot.active{background:var(--rose);transform:scale(1.3);}
+
+    /* ── Secciones interactivas ── */
+    .section-title{font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;color:var(--rose2);margin:46px 0 18px;animation:fadeUp .8s both;}
+    .hint-small{font-size:12px;color:var(--soft);margin-bottom:18px;opacity:.8;}
+
+    /* corazones para elegir */
+    .heart-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:10px;}
+    .choice-heart{font-size:40px;cursor:pointer;transition:transform .25s;animation:beat 2.6s ease-in-out infinite;filter:drop-shadow(0 4px 12px rgba(255,107,157,.4));}
+    .choice-heart:nth-child(2){animation-delay:.4s;} .choice-heart:nth-child(3){animation-delay:.8s;}
+    .choice-heart:nth-child(4){animation-delay:1.2s;} .choice-heart:nth-child(5){animation-delay:1.6s;}
+    .choice-heart:hover{transform:scale(1.25);}
+    .reveal-box{min-height:70px;max-width:480px;margin:10px auto 0;padding:18px 22px;border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,107,157,.06));border:1px solid rgba(255,158,199,.25);font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:var(--gold);display:none;}
+    .reveal-box.show{display:block;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both;}
+
+    /* botón motivos */
+    .btn{background:linear-gradient(100deg,var(--rose),var(--rose2));color:#3a0f22;border:none;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;font-size:15px;padding:13px 28px;border-radius:99px;box-shadow:0 10px 28px rgba(255,107,157,.4);transition:transform .2s,box-shadow .2s;}
+    .btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 36px rgba(255,107,157,.55);}
+    .btn:active{transform:scale(.97);}
+    .motivo-box{min-height:60px;max-width:480px;margin:18px auto 0;padding:16px 22px;border-radius:18px;background:rgba(255,158,199,.08);border:1px solid rgba(255,158,199,.2);font-size:16px;color:var(--cream);display:none;}
+    .motivo-box.show{display:block;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both;}
+
+    /* sobres sorpresa */
+    .envelopes{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:6px;}
+    .env{width:150px;cursor:pointer;transition:transform .3s;}
+    .env:hover{transform:translateY(-6px) scale(1.04);}
+    .env-top{font-size:46px;transition:transform .4s;}
+    .env.opened .env-top{transform:scale(0);height:0;}
+    .env-content{margin-top:6px;border-radius:14px;overflow:hidden;max-height:0;opacity:0;transition:max-height .6s ease,opacity .5s ease;border:2px solid transparent;}
+    .env.opened .env-content{max-height:240px;opacity:1;border-color:rgba(255,158,199,.4);box-shadow:0 10px 30px rgba(0,0,0,.5);}
+    .env-content img{width:100%;height:190px;object-fit:cover;display:block;}
+    .env-label{font-size:12px;color:var(--soft);margin-top:8px;}
+
+    /* ¿me perdonas? */
+    .forgive{position:relative;margin-top:10px;min-height:120px;}
+    .forgive-btns{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;position:relative;height:60px;}
+    #btnYes{background:linear-gradient(100deg,#7be58f,#43c96b);color:#083a18;}
+    #btnNo{background:linear-gradient(100deg,#ff8aa3,#ff6b9d);color:#3a0f22;position:relative;transition:transform .15s;}
+    .forgive-result{display:none;margin-top:18px;font-family:'Playfair Display',serif;font-style:italic;font-size:1.3rem;color:var(--gold);}
+    .forgive-result.show{display:block;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both;}
+
+    .card{background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,107,157,.05));border:1px solid rgba(255,158,199,.2);border-radius:22px;padding:30px 26px;margin:26px auto 0;max-width:560px;text-align:left;backdrop-filter:blur(8px);animation:fadeUp 1s both;}
+    .card h2{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:1.5rem;color:var(--rose2);margin-bottom:16px;text-align:center;}
+    .card p{font-size:15.5px;font-weight:300;line-height:1.9;color:var(--cream);margin-bottom:14px;}
+    .card p:last-child{margin-bottom:0;}
+    .card .em{color:var(--gold);font-style:italic;}
+
+    .divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:40px auto 6px;width:fit-content;}
+    .divider::before,.divider::after{content:'';width:55px;height:1px;background:linear-gradient(90deg,transparent,rgba(245,199,110,.5));}
+    .divider::after{transform:scaleX(-1);}
+    .divider span{color:rgba(245,199,110,.7);font-size:14px;}
+    .closing{font-family:'Playfair Display',serif;font-style:italic;font-size:1.25rem;color:var(--gold);margin-top:26px;line-height:1.5;animation:fadeUp 1s .2s both;}
+    .sign{margin-top:12px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--soft);}
+
+    .tap-heart{position:fixed;pointer-events:none;z-index:60;font-size:26px;transform:translate(-50%,-50%);animation:burst .9s ease-out forwards;}
+
+    .audio-hint{position:fixed;bottom:20px;right:20px;z-index:40;background:rgba(29,15,34,.85);border:1px solid rgba(255,158,199,.4);color:var(--rose2);padding:9px 15px;border-radius:99px;font-size:12px;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 8px 24px rgba(0,0,0,.5);}
+    @media(max-width:600px){.card{padding:24px 18px;} .pill{min-width:78px;padding:13px 16px;} .env{width:130px;}}
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="top"><span>✦ 16 MESES ✦</span></div>
+    <span class="heart-big">💕</span>
+    <h1>Hoy cumplo<br>16 meses contigo</h1>
+    <p class="sub">mi enamorada · el amor de mi vida</p>
+
+    <div class="counter">
+      <div class="pill"><div class="num">16</div><div class="lbl">Meses</div></div>
+      <div class="pill"><div class="num">∞</div><div class="lbl">Por venir</div></div>
+      <div class="pill"><div class="num">1</div><div class="lbl">Tú y yo</div></div>
+    </div>
+
+    <div class="carousel">
+      <div class="frame" id="frame">
+        <img src="foto1.jpeg" class="active" alt="">
+        <img src="foto2.jpeg" alt="">
+        <img src="foto3.jpeg" alt="">
+        <img src="foto4.jpeg" alt="">
+        <img src="foto5.jpeg" alt="">
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <!-- Mensaje de amor -->
+    <div class="card" style="animation-delay:.1s;">
+      <h2>Para ti, mi amor ♡</h2>
+      <p>Hoy cumplimos 16 meses y no dejo de pensar en la suerte tan grande que tengo
+      de tenerte en mi vida. <span class="em">Tú</span> llegaste a cambiarlo todo, y cada día
+      a tu lado me recuerda por qué <span class="em">eres el amor de mi vida</span>.</p>
+      <p>Te amo con todo lo que soy. Amo tu sonrisa, tu forma de ver el mundo, tu manera
+      de quererme incluso cuando me equivoco. Amo lo que somos juntos, lo que construimos
+      día a día, y lo bonito que se siente saber que eres mía y yo soy tuyo. Eres mi lugar
+      seguro, mi hogar, mi persona favorita en todo el universo.</p>
+      <p>Y si te soy sincero, lo que más me emociona es todo lo que nos falta por vivir.
+      <span class="em">Ansío un futuro contigo</span>: imaginarnos viajando, riéndonos de
+      tonterías, cumpliendo sueños, despertando juntos y construyendo una vida a tu lado.
+      Quiero todos los “algún día” contigo, porque contigo el futuro deja de darme miedo
+      y se vuelve mi parte favorita.</p>
+    </div>
+
+    <!-- INTERACTIVO 1: elige un corazón -->
+    <h2 class="section-title">Elige un corazón 💘</h2>
+    <p class="hint-small">toca cualquiera y descubre algo que siento por ti</p>
+    <div class="heart-choices" id="heartChoices">
+      <span class="choice-heart">❤️</span>
+      <span class="choice-heart">💗</span>
+      <span class="choice-heart">💖</span>
+      <span class="choice-heart">💝</span>
+      <span class="choice-heart">🤍</span>
+    </div>
+    <div class="reveal-box" id="heartReveal"></div>
+
+    <!-- INTERACTIVO 2: motivos por los que te amo -->
+    <h2 class="section-title">¿Por qué te amo? 🌹</h2>
+    <p class="hint-small">tócalo las veces que quieras</p>
+    <button class="btn" id="motivoBtn">Dame una razón 💕</button>
+    <div class="motivo-box" id="motivoBox"></div>
+
+    <!-- INTERACTIVO 3: sobres sorpresa -->
+    <h2 class="section-title">Ábreme cuando... ✉️</h2>
+    <p class="hint-small">toca cada sobre para abrirlo</p>
+    <div class="envelopes" id="envelopes">
+      <div class="env" data-type="img" data-src="foto2.jpeg" data-label="Cuando me extrañes 🥺">
+        <div class="env-top">💌</div>
+        <div class="env-content"></div>
+        <div class="env-label">Cuando me extrañes 🥺</div>
+      </div>
+      <div class="env" data-type="msg" data-msg="Cierra los ojos: estoy abrazándote fuerte. 🫂" data-label="Cuando necesites un abrazo">
+        <div class="env-top">💌</div>
+        <div class="env-content"></div>
+        <div class="env-label">Cuando necesites un abrazo</div>
+      </div>
+      <div class="env" data-type="img" data-src="foto5.jpeg" data-label="Cuando quieras sonreír 😊">
+        <div class="env-top">💌</div>
+        <div class="env-content"></div>
+        <div class="env-label">Cuando quieras sonreír 😊</div>
+      </div>
+    </div>
+
+    <!-- Reconciliación -->
+    <div class="card" style="animation-delay:.2s;">
+      <h2>Y también quiero decirte... ♡</h2>
+      <p>Sé que hoy discutimos, y no quiero que un día tan especial como este termine con
+      esa sensación entre nosotros. Quiero pedirte perdón de corazón, porque lo último que
+      deseo en el mundo es hacerte sentir mal.</p>
+      <p>Tienes razón: aceptar salir a comer con mis papás en vez de quedarme contigo no
+      estuvo bien, sobre todo porque ya había pasado antes. Te prometo que voy a cambiar eso,
+      que <span class="em">ya no me voy a equivocar</span> en lo mismo. Te amo, y te pido
+      que me perdones; quiero demostrarte con hechos que aprendí.</p>
+      <p>Perdóname también por no darme cuenta yo solo, por necesitar que tú me lo dijeras.
+      Quiero aprender a verte mejor, a escucharte y a ponerte en el lugar que mereces, porque
+      para mí eres lo más importante. Gracias por tu paciencia y por amarme incluso cuando
+      meto la pata; voy a esforzarme cada día por ser mejor para ti.</p>
+    </div>
+
+    <!-- INTERACTIVO 4: ¿me perdonas? -->
+    <h2 class="section-title">¿Me perdonas? 🥺</h2>
+    <div class="forgive">
+      <div class="forgive-btns">
+        <button class="btn" id="btnYes">Sí, te perdono 💕</button>
+        <button class="btn" id="btnNo">No 😤</button>
+      </div>
+      <div class="forgive-result" id="forgiveResult">¡Gracias, mi amor! Prometo valer la pena cada día. 🤍💍</div>
+    </div>
+
+    <div class="divider"><span>♡</span></div>
+    <p class="closing">Feliz 16 meses, mi gordita.<br>Te amo hoy más que ayer, y mañana más que hoy.</p>
+    <p class="sign">Con todo mi corazón — tuyo, siempre ❤️</p>
+  </div>
+
+  <audio id="bgMusic" src="tienes_la_magia.mp3" loop preload="auto" autoplay></audio>
+  <div class="audio-hint" id="audioHint">🎵 toca para escuchar</div>
+
+  <script>
+    // corazones de fondo
+    function spawnHeart(){
+      const h=document.createElement('div');h.className='bgheart';
+      h.textContent=['❤️','💕','🤍','💗','✨','🌹'][Math.floor(Math.random()*6)];
+      h.style.left=(Math.random()*100)+'vw';
+      const d=Math.random()*6+8;h.style.animationDuration=d+'s';
+      h.style.fontSize=(Math.random()*18+16)+'px';
+      document.body.appendChild(h);setTimeout(()=>h.remove(),d*1000+500);
+    }
+    spawnHeart();spawnHeart();setInterval(spawnHeart,1300);
+
+    // carrusel
+    const imgs=[...document.querySelectorAll('.frame img')];
+    const dotsBox=document.getElementById('dots');let idx=0;
+    imgs.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>go(i);dotsBox.appendChild(d);});
+    const dots=[...dotsBox.children];
+    function go(i){imgs[idx].classList.remove('active');dots[idx].classList.remove('active');idx=i;imgs[idx].classList.add('active');dots[idx].classList.add('active');}
+    setInterval(()=>go((idx+1)%imgs.length),4000);
+
+    // INTERACTIVO 1: elige un corazón
+    const heartMsgs=[
+      'Me encanta cómo tu risa me alegra hasta el peor día.',
+      'Eres lo primero que pienso al despertar y lo último al dormir.',
+      'Contigo hasta lo simple se vuelve mi momento favorito.',
+      'Tu abrazo es mi lugar preferido en todo el mundo.',
+      'Gracias por elegirme cada día, incluso cuando no lo merezco.',
+      'Me haces querer ser mejor persona solo para cuidarte.',
+      'Eres mi hogar, mi paz y mi aventura, todo a la vez.',
+      'Tu mirada me dice cosas que las palabras no alcanzan.',
+      'Amo cómo te preocupas por mí, aunque a veces no lo note.',
+      'Contigo aprendí lo que significa amar de verdad.',
+      'Eres la razón por la que creo en el para siempre.',
+      'Hasta la distancia se vuelve pequeña cuando pienso en ti.',
+      'Me encanta tu forma de soñar y de hacerme soñar contigo.',
+      'Eres bonita por fuera, pero preciosa por dentro.',
+      'Mi día no está completo si no te he dicho que te amo.',
+      'Eres mi mejor “sí” y mi mejor decisión.',
+      'Con solo verte, todo lo demás deja de importar.',
+      'Tu nombre es mi palabra favorita.',
+    ];
+    const heartReveal=document.getElementById('heartReveal');
+    document.querySelectorAll('.choice-heart').forEach(h=>{
+      h.addEventListener('click',(e)=>{
+        const msg=heartMsgs[Math.floor(Math.random()*heartMsgs.length)];
+        heartReveal.textContent='“'+msg+'”';
+        heartReveal.classList.remove('show');void heartReveal.offsetWidth;heartReveal.classList.add('show');
+        burstHearts(e.clientX,e.clientY);
+      });
+    });
+
+    // INTERACTIVO 2: motivos
+    const motivos=[
+      'Porque tu sonrisa me desarma por completo.',
+      'Porque me entiendes incluso cuando no digo nada.',
+      'Porque eres fuerte, noble y hermosa por dentro y por fuera.',
+      'Porque contigo quiero todos mis “para siempre”.',
+      'Porque me haces sentir el hombre más afortunado.',
+      'Porque hasta discutiendo prefiero estar contigo que con nadie más.',
+      'Porque tu amor me cambió la vida para bien.',
+      'Porque eres mi persona, mi gordita, mi todo.',
+      'Porque me cuidas de maneras que ni siquiera te pido.',
+      'Porque contigo el futuro me emociona en lugar de darme miedo.',
+      'Porque tienes el corazón más grande que conozco.',
+      'Porque me haces reír como nadie más puede.',
+      'Porque me aceptas con todos mis defectos y aun así me eliges.',
+      'Porque cada “te amo” tuyo se siente más real que el anterior.',
+      'Porque eres mi paz en medio del caos.',
+      'Porque ni en mis mejores sueños imaginé un amor como el tuyo.',
+      'Porque contigo quiero envejecer y seguir enamorándome.',
+      'Porque simplemente no sé estar sin ti.',
+    ];
+    let mi=-1;
+    const motivoBox=document.getElementById('motivoBox');
+    document.getElementById('motivoBtn').addEventListener('click',(e)=>{
+      let n;do{n=Math.floor(Math.random()*motivos.length);}while(n===mi&&motivos.length>1);mi=n;
+      motivoBox.textContent=motivos[n];
+      motivoBox.classList.remove('show');void motivoBox.offsetWidth;motivoBox.classList.add('show');
+      burstHearts(e.clientX,e.clientY);
+    });
+
+    // INTERACTIVO 3: sobres
+    document.querySelectorAll('.env').forEach(env=>{
+      env.addEventListener('click',(e)=>{
+        if(env.classList.contains('opened'))return;
+        const content=env.querySelector('.env-content');
+        if(env.dataset.type==='img'){
+          content.innerHTML='<img src="'+env.dataset.src+'" alt="">';
+        }else{
+          content.innerHTML='<div style="padding:20px;font-family:Playfair Display,serif;font-style:italic;color:#f5c76e;background:rgba(255,107,157,.08)">'+env.dataset.msg+'</div>';
+        }
+        env.classList.add('opened');
+        burstHearts(e.clientX,e.clientY);
+      });
+    });
+
+    // INTERACTIVO 4: ¿me perdonas?
+    const btnNo=document.getElementById('btnNo');
+    const btnYes=document.getElementById('btnYes');
+    const forgiveResult=document.getElementById('forgiveResult');
+    function runAway(){
+      const maxX=Math.min(window.innerWidth*0.3,160);
+      const x=(Math.random()*2-1)*maxX;
+      const y=(Math.random()*2-1)*70;
+      btnNo.style.transform=`translate(${x}px,${y}px)`;
+    }
+    btnNo.addEventListener('mouseenter',runAway);
+    btnNo.addEventListener('click',runAway);
+    btnNo.addEventListener('touchstart',(e)=>{e.preventDefault();runAway();},{passive:false});
+    btnYes.addEventListener('click',(e)=>{
+      forgiveResult.classList.remove('show');void forgiveResult.offsetWidth;forgiveResult.classList.add('show');
+      for(let i=0;i<24;i++){setTimeout(()=>burstHearts(window.innerWidth/2,window.innerHeight/2),i*40);}
+    });
+
+    // efecto: corazones que explotan
+    function burstHearts(cx,cy){
+      const em=['❤️','💕','💖','🤍','✨','🌹'];
+      for(let i=0;i<10;i++){
+        const h=document.createElement('div');h.className='tap-heart';
+        h.textContent=em[Math.floor(Math.random()*em.length)];
+        h.style.left=cx+'px';h.style.top=cy+'px';
+        const ang=Math.random()*Math.PI*2,dist=Math.random()*90+40;
+        h.style.setProperty('--tx',(Math.cos(ang)*dist-0)+'px');
+        h.style.setProperty('--ty',(Math.sin(ang)*dist-60)+'px');
+        h.style.fontSize=(Math.random()*14+16)+'px';
+        document.body.appendChild(h);setTimeout(()=>h.remove(),950);
+      }
+    }
+    // lluvia de corazones al tocar cualquier parte
+    document.addEventListener('click',(e)=>{ if(!e.target.closest('button,.choice-heart,.env,.dot')) burstHearts(e.clientX,e.clientY); });
+
+    // música
+    const bg=document.getElementById('bgMusic');const hint=document.getElementById('audioHint');
+    function startMusic(){bg.volume=.5;bg.play().then(()=>{if(hint){hint.style.opacity='0';hint.style.transition='opacity .8s';setTimeout(()=>hint.remove(),900);}}).catch(()=>{});}
+    // intentar reproducir apenas carga la página
+    window.addEventListener('load',startMusic);
+    startMusic();
+    window.addEventListener('message',e=>{if(e.data==='play')startMusic();if(e.data==='pause')bg.pause();});
+    document.addEventListener('click',startMusic,{once:true});
+    document.addEventListener('touchstart',startMusic,{once:true});
+  </script>
+</body>
+</html>
